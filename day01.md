@@ -9,9 +9,10 @@ part1 = product . take 3 . reverse
 part2 = product . take 3
 ```
 
-## Sort ids by count
+Use a map to sort the ids.
 
 ```haskell
+sortids :: [Int] -> [Int]
 sortids
     = map fst
     . sortBy (comparing snd)
@@ -20,14 +21,30 @@ sortids
     . map (,1)
 ```
 
-## Main
+The solver puts the pieces together.
+
+```haskell
+solve :: ByteString -> (Int,Int)
+solve bs = (part1 ids, part2 ids) where
+    raw = readInts $ BS.lines bs
+    ids = sortids raw
+```
+
+The `main` function.
 
 ```haskell
 main = do
-    ids <- getContents <&> map (read @Int) . lines
-    let sorted = sortids ids
-    print $ part1 sorted
-    print $ part2 sorted
+    bs <- BS.getContents
+    each print $ solve bs
+```
+
+## Utility functions
+
+Read the `Int` represented by each bytestring.
+
+```haskell top:1
+readInts :: [ByteString] -> [Int]
+readInts = mapMaybe (fmap fst . BS.readInt)
 ```
 
 ## Boilerplate
@@ -35,5 +52,8 @@ main = do
 ```haskell top
 module Main where
 
-import qualified Data.Map.Strict as M
+import Control.Lens
+import Data.ByteString.Char8 (ByteString)
+import qualified Data.ByteString.Char8 as BS
+import qualified Data.Map.Strict       as M
 ```

@@ -16,6 +16,7 @@ common shared
   ghc-options: -O2 -pgmL markdown-unlit
   build-depends:
     , array
+    , bytestring
     , containers
     , formatting
     , lens
