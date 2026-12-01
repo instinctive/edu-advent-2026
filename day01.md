@@ -7,7 +7,7 @@ and part two wants the product of the smallest (first) three ids.
 ```haskell
 part1 = product . take 3 . reverse
 part2 = product . take 3
-```haskell
+```
 
 ## Sort ids by count
 
@@ -20,7 +20,7 @@ sortids
     . map (,1)
 ```
 
-## Read `stdin` and write the solution to `stdout`
+## Main
 
 ```haskell
 main = do
