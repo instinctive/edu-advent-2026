@@ -1,12 +1,15 @@
 # [Day 1: Dusty Shed](https://adventofcode.com/2026/day/1)
 
 ```haskell
-part1 ids = product
-    . map fst
-    . take 3
-    . sortBy (comparing $ Down . snd)
-    . M.assocs . M.fromListWith (+)
-    $ map (,1) ids
+sortids
+    = map fst
+    . sortBy (comparing snd)
+    . M.assocs
+    . M.fromListWith (+)
+    . map (,1)
+
+part1 = product . take 3 . reverse
+part2 = product . take 3
 ```
 
 ```haskell top
@@ -16,5 +19,7 @@ import qualified Data.Map.Strict as M
 
 main = do
     ids <- getContents <&> map (read @Int) . lines
-    print $ part1 ids
+    let sorted = sortids ids
+    print $ part1 sorted
+    print $ part2 sorted
 ```
