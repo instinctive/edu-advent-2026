@@ -3,12 +3,12 @@
 ## Main
 
 ```haskell
-idx 'r' = 0 :: Int
-idx 'o' = 1
+idx 'o' = 1 :: Int
 idx 'y' = 2
 idx 'g' = 3
 idx 'b' = 4
 idx 'v' = 5
+idx 'r' = 6
 idx c = error $ "invalid waypoint: " <> show c
 
 dist (idx -> a) (idx -> b)
@@ -17,11 +17,24 @@ dist (idx -> a) (idx -> b)
 
 main = do
     bs <- BS.getContents
-    print $ BS.foldl' go ('r',0) bs
+    -- Part 1
+    print . snd
+        $ BS.foldl' go ('r',0) bs
+    -- Part 2
+    let counts = count bs
+    let total  = 6 * sum (map pred $ M.elems counts)
+    print . (+total) . snd
+        $ foldl' go ('r',0)
+        $ sortBy (comparing $ Down . idx)
+        $ M.keys counts
   where
     go (!a,!d) b
         | isSpace b = (a,d)
         | otherwise = (b, d + dist a b)
+    count = BS.foldl' f M.empty where
+        f !m c
+            | isSpace c = m
+            | otherwise = M.insertWith (+) c 1 m
 ```
 
 ## Boilerplate
