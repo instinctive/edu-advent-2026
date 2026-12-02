@@ -17,7 +17,7 @@ idx c = error $ "invalid waypoint: " <> show c
 *Why not `'r' = 0`?*
 Because in Part 2 we will be sorting these in reverse order,
 and we always begin at waypoint `r`,
-so `r` must be first in that sort.
+so `r` must be first in that (reversed) sort.
 
 The distance computation only cares about relative ordering.
 
@@ -55,7 +55,7 @@ of single waypoints in "desending order" from `r`.
 part2 bs = self + path where
     counts = BS.foldl' f M.empty bs where
         f !m c = M.insertWith (+) c 1 m
-    self = 6 * sum (map pred $ M.elems counts)
+    self = 6 * sum (subtract 1 <$> M.elems counts)
     path = part1 $ BS.pack
         $ sortBy (comparing $ Down . idx)
         $ M.keys counts
