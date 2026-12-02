@@ -47,7 +47,7 @@ part1 bs = fst $ BS.foldl' f (0,start) bs where
 
 ## Part 2
 
-The longest distance, `6`, is from a waypoint to itself.
+The longest distance is from a waypoint to itself.
 The next longest distance is from a waypoint to the *previous*
 waypoint in the cyclic order. And so on.
 
