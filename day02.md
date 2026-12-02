@@ -73,7 +73,6 @@ main = do
 ```haskell top
 module Main where
 
-import Control.Lens
 import Data.ByteString (ByteString)
 import Data.ByteString.Internal (c2w,w2c)
 import qualified Data.ByteString as BS

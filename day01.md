@@ -35,7 +35,9 @@ The `main` function.
 ```haskell
 main = do
     bs <- BS.getContents
-    each print $ solve bs
+    let (part1,part2) = solve bs
+    print part1
+    print part2
 ```
 
 ## Utility functions
@@ -52,7 +54,6 @@ readInts = mapMaybe (fmap fst . BS.readInt)
 ```haskell top
 module Main where
 
-import Control.Lens
 import Data.ByteString.Char8 (ByteString)
 import qualified Data.ByteString.Char8 as BS
 import qualified Data.Map.Strict       as M
