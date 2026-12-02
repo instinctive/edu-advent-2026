@@ -49,7 +49,7 @@ plus the one-time distance to the next (different) waypoint.
 
 So we can individually count each waypoint's self-routes,
 and then add the distance for the very short path
-of single waypoints in "desending order" from `r`.
+of single waypoints in "descending order" from `r`.
 
 ```haskell
 part2 bs = self + path where
