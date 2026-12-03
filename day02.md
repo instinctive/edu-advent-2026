@@ -7,16 +7,17 @@ and rewrite the input with those indices.
 
 These indices are "reversed" because for part 2
 we will sort the waypoints in this "reversed" order.
+(See [`C` pattern synonym](#c-pattern-synonym).)
 
 ```haskell
-parse = BS.map f where
-    f w | w == c2w 'o' = 5
-        | w == c2w 'y' = 4
-        | w == c2w 'g' = 3
-        | w == c2w 'b' = 2
-        | w == c2w 'v' = 1
-        | w == c2w 'r' = 0
-        | otherwise = error $ "invalid waypoint: " <> show (w2c w)
+parse = BS.map \case
+    C 'o' -> 5
+    C 'y' -> 4
+    C 'g' -> 3
+    C 'b' -> 2
+    C 'v' -> 1
+    C 'r' -> 0
+    C c -> error $ "invalid waypoint: " <> show c
 ```
 
 The starting waypoint is `r`, which has index `0`.
@@ -58,6 +59,7 @@ through the list. Hence the "reversed" indices above.
 ```haskell
 part2 bs = part1 $ BS.sort bs
 ```
+## 
 
 ## Main
 
@@ -68,9 +70,18 @@ main = do
     print $ part2 bs
 ```
 
+## `C` pattern synonym
+
+```haskell top:2
+pattern C :: Char -> Word8
+pattern C c <- (w2c -> c) where C c = c2w c
+
+```
 ## Boilerplate
 
 ```haskell top
+{-# LANGUAGE PatternSynonyms #-}
+
 module Main where
 
 import Data.ByteString (ByteString)
