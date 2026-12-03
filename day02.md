@@ -4,9 +4,9 @@ The waypoints repeat in order `roygbv`,
 which is equivalent to `oygbvr` with an initial `r`.
 We associate an index with each character
 and rewrite the input with those indices.
-
 These indices are "reversed" because for part 2
 we will sort the waypoints in this "reversed" order.
+
 (The `C` pattern synonym [appears below](#c-pattern-synonym).)
 
 ```haskell
