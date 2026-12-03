@@ -18,11 +18,13 @@ common shared
     , array
     , bytestring
     , containers
+    , deepseq
     , formatting
     , lens
     , mtl
     , random-shuffle
     , text
+    , weigh
 
 executable day02
   import: shared

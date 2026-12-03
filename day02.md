@@ -62,10 +62,21 @@ part2 bs = part1 $ BS.sort bs
 ## Main
 
 ```haskell
+cook :: BS.ByteString -> BS.ByteString
+cook raw = parse $ BS.dropWhileEnd (isSpace . w2c) raw
+
+forceResult :: NFData b => (a -> b) -> a -> b
+forceResult f x = force (f x)
+
+main :: IO ()
 main = do
-    bs <- BS.getContents <&> parse . BS.dropWhileEnd (isSpace . w2c)
-    print $ part1 bs
-    print $ part2 bs
+  !raw <- BS.getContents
+  let !cooked = cook raw
+  Weigh.mainWith $ do
+    Weigh.wgroup "all" $ do
+      Weigh.func "cooked" cook raw
+      Weigh.func "part1" (forceResult part1) cooked
+      Weigh.func "part2" (forceResult part2) cooked
 ```
 
 ## `C` pattern synonym
@@ -85,8 +96,10 @@ pattern C c <- (w2c -> c) where C c = c2w c
 
 module Main where
 
+import Control.DeepSeq (NFData,force)
 import Data.ByteString (ByteString)
 import Data.ByteString.Internal (c2w,w2c)
 import qualified Data.ByteString as BS
 import qualified Data.Map.Strict as M
+import qualified Weigh
 ```
