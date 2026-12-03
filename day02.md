@@ -39,7 +39,7 @@ dist (fromIntegral -> a) (fromIntegral -> b)
 
 ## Part 1
 
-For this part we need to find the total distance.
+We find the total distance.
 
 ```haskell
 part1 bs = fst $ BS.foldl' f (0,start) bs where
@@ -51,7 +51,6 @@ part1 bs = fst $ BS.foldl' f (0,start) bs where
 The longest distance is from a waypoint to itself.
 The next longest distance is from a waypoint to the *previous*
 waypoint in the cyclic order. And so on.
-
 So we can find the longest distance by sorting
 the waypoints, beginning with `r` and moving "backwards"
 through the list. Hence the "reversed" indices above.
