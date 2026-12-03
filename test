@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+for path in o/*; do
+  [ -e "$path" ] || continue
+  name="${path#o/}"
+  cabal run -v0 "day$name" < "i/$name" | diff - "o/$name"
+done
+
