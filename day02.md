@@ -63,7 +63,8 @@ part2 bs = part1 $ BS.sort bs
 
 ```haskell
 main = do
-    bs <- BS.getContents <&> parse . BS.dropWhileEnd (isSpace . w2c)
+    raw <- BS.getContents
+    let [bs] = map parse $ C8.lines raw
     print $ part1 bs
     print $ part2 bs
 ```
@@ -88,5 +89,5 @@ module Main where
 import Data.ByteString (ByteString)
 import Data.ByteString.Internal (c2w,w2c)
 import qualified Data.ByteString as BS
-import qualified Data.Map.Strict as M
+import qualified Data.ByteString.Char8 as C8
 ```

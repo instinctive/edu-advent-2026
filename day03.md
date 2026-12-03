@@ -18,7 +18,7 @@ Parse the input bytestring into the forest info.
 ```haskell
 parse :: ByteString -> Info
 parse bs = Info sz ary trees where
-    rows  = BS.split (C '\n') $ BS.dropWhileEnd (isSpace . w2c) bs
+    rows  = C8.lines bs
     sz    = length rows
     ary   = listArray (0, sz - 1) rows
     trees = [ (r,c) | r <- [0..sz-1], c <- [0..sz-1], isTree' ary r c ]
@@ -110,5 +110,6 @@ module Main where
 import Data.ByteString (ByteString)
 import Data.ByteString.Internal (c2w,w2c)
 import qualified Data.ByteString as BS
+import qualified Data.ByteString.Char8 as C8
 import Data.Array
 ```
