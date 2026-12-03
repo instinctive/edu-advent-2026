@@ -89,26 +89,16 @@ main = do
         print part2
 ```
 
-## `C` pattern synonym
-
-This bidirectional pattern synonym converts
-between `Char` and `Word8`.
-
-```haskell top:2
-pattern C :: Char -> Word8
-pattern C c <- (w2c -> c) where C c = c2w c
-
-```
 ## Boilerplate
 
 ```haskell top
 {-# LANGUAGE ImplicitParams  #-}
-{-# LANGUAGE PatternSynonyms #-}
 
 module Main where
 
+import Advent
+
 import Data.ByteString (ByteString)
-import Data.ByteString.Internal (c2w,w2c)
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Char8 as C8
 import Data.Array

@@ -7,8 +7,6 @@ and rewrite the input with those indices.
 These indices are "reversed" because for part 2
 we will sort the waypoints in this "reversed" order.
 
-(The `C` pattern synonym [appears below](#c-pattern-synonym).)
-
 ```haskell
 parse = BS.map \case
     C 'o' -> 5
@@ -69,25 +67,13 @@ main = do
     print $ part2 bs
 ```
 
-## `C` pattern synonym
-
-This bidirectional pattern synonym converts
-between `Char` and `Word8`.
-
-```haskell top:2
-pattern C :: Char -> Word8
-pattern C c <- (w2c -> c) where C c = c2w c
-
-```
 ## Boilerplate
 
 ```haskell top
-{-# LANGUAGE PatternSynonyms #-}
-
 module Main where
 
-import Data.ByteString (ByteString)
-import Data.ByteString.Internal (c2w,w2c)
+import Advent
+
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Char8 as C8
 ```

@@ -2,7 +2,7 @@ cabal-version: 3.0
 name: advent
 version: 0.1.0.0
 
-common shared -- {{{
+common lib-shared -- {{{
   mixins:
     , base hiding (Prelude)
     , base-prelude (BasePrelude as Prelude)
@@ -10,19 +10,27 @@ common shared -- {{{
   default-language: GHC2024
   default-extensions:
     , BlockArguments
-    , CPP
-    , DerivingVia
+    -- , CPP
+    -- , DerivingVia
+    , PatternSynonyms
     , ViewPatterns
   ghc-options: -O2 -pgmL markdown-unlit
   build-depends:
+    -- , array
+    , bytestring
+    -- , containers
+    -- , lens
+    -- , mtl
+    -- , random-shuffle
+    -- , text
+    -- }}}
+
+common shared -- {{{
+  import: lib-shared
+  build-depends: advent
     , array
     , bytestring
     , containers
-    , formatting
-    , lens
-    , mtl
-    , random-shuffle
-    , text
     -- }}}
 
 executable day03
@@ -36,3 +44,8 @@ executable day02
 executable day01
   import: shared
   main-is: day01.lhs
+
+library
+  import: lib-shared
+  hs-source-dirs: src
+  exposed-modules: Advent
