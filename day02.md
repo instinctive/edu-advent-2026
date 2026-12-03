@@ -7,7 +7,7 @@ and rewrite the input with those indices.
 
 These indices are "reversed" because for part 2
 we will sort the waypoints in this "reversed" order.
-(See [`C` pattern synonym](#c-pattern-synonym).)
+(The `C` pattern synonym [appears below](#c-pattern-synonym).)
 
 ```haskell
 parse = BS.map \case
@@ -59,7 +59,6 @@ through the list. Hence the "reversed" indices above.
 ```haskell
 part2 bs = part1 $ BS.sort bs
 ```
-## 
 
 ## Main
 
@@ -71,6 +70,9 @@ main = do
 ```
 
 ## `C` pattern synonym
+
+This bidirectional pattern synonym converts
+between `Char` and `Word8`.
 
 ```haskell top:2
 pattern C :: Char -> Word8
