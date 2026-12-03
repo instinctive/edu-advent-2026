@@ -5,17 +5,20 @@ type Ary = Array Int ByteString
 type Loc = (Int,Int)
 type Info = (Int, Ary, [Loc])
 parse :: ByteString -> Info
-parse bs = (sz,ary,trees) where
+parse bs = info where
+    info  = (sz,ary,trees)
     rows  = BS.split (C '\n') $ BS.dropWhileEnd (isSpace . w2c) bs
     sz    = length rows
     ary   = listArray (0, sz - 1) rows
-    trees = [ (r,c) | r <- [0..sz-1], c <- [0..sz-1], atLoc ary (r,c) ]
+    trees = [ (r,c) | r <- [0..sz-1], c <- [0..sz-1], atLoc info (r,c) ]
 
-atLoc :: Ary -> Loc -> Bool
-atLoc ary (r,c) = case BS.index (ary!r) c of
-    C '#' -> True
-    C '.' -> False
-    C c -> error $ "invalid forest: " <> show c
+atLoc :: Info -> Loc -> Bool
+atLoc (sz,ary,_) (r,c) 
+    | r < 0 || r >= sz || c < 0 || c >= sz = False
+    | otherwise = case BS.index (ary!r) c of
+        C '#' -> True
+        C '.' -> False
+        C c -> error $ "invalid forest: " <> show c
 ```
 
 ## Part 1
@@ -23,16 +26,40 @@ atLoc ary (r,c) = case BS.index (ary!r) c of
 Iterate over the trees and find those that are the top left of a square.
 
 ```haskell
-part1 info = length $ squares info
+part1 info = length $ gridsqs info
 
-squares (sz,ary,trees) =
+gridsqs info@(sz,ary,trees) =
     [ ((t,l),(b,r))
     | (t,l):more <- tails trees
     , (_,r) <- filter ((==t).fst) more
     , let b = t + r - l
-    , b < sz
-    , atLoc ary (b, l)
-    , atLoc ary (b, r)
+    , atLoc info (b, l) && atLoc info (b, r)
+    ]
+```
+
+## Part 2
+
+Iterate over the trees and find those that are the top left of a square.
+The square need not be grid aligned.
+
+```haskell
+part2 info = length $ allsqs info
+
+allsqs info@(sz,ary,trees) =
+    [ ((t,l),(b,r))
+    | (t,l):more <- tails trees
+    , (b,r) <- more
+    , let dr = b - t
+    , let dc = r - l
+    , dr < abs dc || (l < r && dr == dc)
+    , case compare l r of
+        EQ -> False
+        LT ->
+            atLoc info (t + dc, l - dr) &&
+            atLoc info (b + dc, r - dr)
+        GT ->
+            atLoc info (t - dc, l + dr) &&
+            atLoc info (b - dc, r + dr)
     ]
 ```
 
@@ -43,6 +70,7 @@ main = do
     bs <- BS.getContents
     let info = parse bs
     print $ part1 info
+    print $ part2 info
 ```
 
 ## `C` pattern synonym
