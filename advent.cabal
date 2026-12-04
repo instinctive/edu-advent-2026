@@ -33,6 +33,10 @@ common shared -- {{{
     , containers
     -- }}}
 
+executable day04
+  import: shared
+  main-is: day04.lhs
+
 executable day03
   import: shared
   main-is: day03.lhs
@@ -48,4 +52,4 @@ executable day01
 library
   import: lib-shared
   hs-source-dirs: src
-  exposed-modules: Advent
+  exposed-modules: Advent, Leftist
