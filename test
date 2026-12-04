@@ -1,18 +1,30 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-for path in o/*; do
-  [ -e "$path" ] || continue
-  name="${path#o/}"
-  day="$name"
+cabal build all
 
-  if ! actual="$(cabal run -v0 "day$name" < "i/$name")"; then
-    echo "Day $day failed: cabal run error"
-    continue
-  fi
+run_tests() {
+  for path in o/*; do
+    [ -e "$path" ] || continue
+    name="${path#o/}"
+    day="$name"
+    exe="dist-newstyle/build/x86_64-linux/ghc-9.10.3/advent-0.1.0.0/x/day${name}/build/day${name}/day${name}"
 
-  if ! printf '%s\n' "$actual" | diff - "o/$name"; then
-    echo "Day $day failed: output mismatch"
-  fi
-done
+    if [ ! -x "$exe" ]; then
+      echo "Day $day failed: executable not found ($exe)"
+      continue
+    fi
+
+    if ! actual="$("$exe" < "i/$name")"; then
+      echo "Day $day failed: execution error"
+      continue
+    fi
+
+    if ! printf '%s\n' "$actual" | diff - "o/$name"; then
+      echo "Day $day failed: output mismatch"
+    fi
+  done
+}
+
+time run_tests
 
